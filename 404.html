@@ -8,6 +8,31 @@
     <meta property="og:image" content="https://bolt.new/static/og_default.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://bolt.new/static/og_default.png" />
+    <!-- Meta Pixel: PageView on every page load -->
+    <script>
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+      document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '2355160558598088');
+      fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2355160558598088&ev=PageView&noscript=1" /></noscript>
+    <!-- Meta Pixel: CompleteRegistration only when the "See you at home." success screen appears -->
+    <script>
+      (function () {
+        var fired = false;
+        new MutationObserver(function () {
+          var found = false, h = document.querySelectorAll('h3');
+          for (var i = 0; i < h.length; i++) {
+            if (h[i].textContent.trim() === 'See you at home.') { found = true; break; }
+          }
+          if (found && !fired) { fired = true; if (window.fbq) fbq('track', 'CompleteRegistration'); }
+          if (!found) fired = false;
+        }).observe(document.documentElement, { childList: true, subtree: true });
+      })();
+    </script>
     <script type="module" crossorigin src="./assets/index-R5c3.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-R3a1.css">
   </head>
